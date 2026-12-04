@@ -1,0 +1,19 @@
+name: Build DenOS Firmware
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install PlatformIO
+        run: pip install platformio
+      - name: Build Firmware
+        run: pio run
+      - name: Upload firmware.bin
+        uses: actions/upload-artifact@v4
+        with:
+          name: DenOS-firmware
+          path: .pio/build/esp32-c5/firmware.bin
